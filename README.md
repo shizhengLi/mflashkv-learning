@@ -35,16 +35,16 @@
 | 11 · [11-cuda-warps-and-queues.md](docs/11-cuda-warps-and-queues.md) | warp 如何协作驱动一个 link | 对照 [CUDA 队列实现](MFlashKV/src/cuda/queue.cuh) 和 [批处理 kernel](MFlashKV/src/cuda/batch_kernels.cu)，跟踪 lane 分工、队列状态和 doorbell 更新。 |
 | 12 · [12-device-memory-ordering.md](docs/12-device-memory-ordering.md) | GPU、SSD 和 NIC 之间的内存顺序 | 从 [本地 doorbell](MFlashKV/src/cuda/local.cuh) 出发，区分 warp 同步、stream 依赖和系统级内存顺序，分析设备何时能看见命令和数据。 |
 | 13 · [13-cuda-graphs.md](docs/13-cuda-graphs.md) | 用 CUDA Graph 回放动态批次 | 结合 [CUDA 读示例](MFlashKV/examples/cuda/read.cc) 和 [API 文档](MFlashKV/API_IOLINK.md)，解释固定的图如何读取变化的设备端请求，以及输入和 link 何时可复用。 |
-| 14 · `14-rdma-primer.md` | 从本地 PCIe 走向 RoCEv2 | 用一次远端读讲清 NIC、QP、MR、lkey、rkey 和 GPUDirect RDMA，并区分 NIC CQ 与 NVMe CQ。对照 [传输设计](MFlashKV/DESIGN.md) 和 [连接实现](MFlashKV/src/cuda/host.cc)。 |
-| 15 · `15-roce-io-path.md` | GPU 如何完成一次远端 SSD 读取 | 从 [CUDA RDMA 设备端代码](MFlashKV/src/cuda/rdma.cuh) 追到 [verbs target](MFlashKV/target/transport_verbs.h)，画出远端 SQ、doorbell、NVMe 完成和暂存数据回传的顺序。 |
-| 16 · `16-read-policies-and-tma.md` | Fused、Pipelined 和本地 TMA 拷贝 | 对照 [本地实现](MFlashKV/src/cuda/local.cuh) 与 [RoCE 实现](MFlashKV/src/cuda/rdma.cuh)，推演两种策略的轮询、数据搬运和读取结果的安全消费时点。 |
-| 17 · `17-ascend-udma.md` | Ascend AIV/UDMA 如何实现同一批接口 | 读 [UDMA kernel](MFlashKV/src/ascend/queue_udma.cpp)、[队列协议](MFlashKV/src/ascend/queue_protocol.hpp) 和 [URMA target](MFlashKV/target/transport_urma.h)，对比端点、队列驱动与完成确认。 |
+| 14 · [14-rdma-primer.md](docs/14-rdma-primer.md) | 从本地 PCIe 走向 RoCEv2 | 用一次远端读讲清 NIC、QP、MR、lkey、rkey 和 GPUDirect RDMA，并区分 NIC CQ 与 NVMe CQ。对照 [传输设计](MFlashKV/DESIGN.md) 和 [连接实现](MFlashKV/src/cuda/host.cc)。 |
+| 15 · [15-roce-io-path.md](docs/15-roce-io-path.md) | GPU 如何完成一次远端 SSD 读取 | 从 [CUDA RDMA 设备端代码](MFlashKV/src/cuda/rdma.cuh) 追到 [verbs target](MFlashKV/target/transport_verbs.h)，画出远端 SQ、doorbell、NVMe 完成和暂存数据回传的顺序。 |
+| 16 · [16-read-policies-and-tma.md](docs/16-read-policies-and-tma.md) | Fused、Pipelined 和本地 TMA 拷贝 | 对照 [本地实现](MFlashKV/src/cuda/local.cuh) 与 [RoCE 实现](MFlashKV/src/cuda/batch.cuh)，推演两种策略的轮询、数据搬运和读取结果的安全消费时点。 |
+| 17 · [17-ascend-udma.md](docs/17-ascend-udma.md) | Ascend AIV/UDMA 如何实现同一批接口 | 读 [UDMA kernel](MFlashKV/src/ascend/queue_udma.cpp)、[队列协议](MFlashKV/src/ascend/queue_protocol.hpp) 和 [URMA target](MFlashKV/target/transport_urma.h)，对比端点、队列驱动与完成确认。 |
 
 ### 第四部分 · 回到论文、性能和系统设计（5 篇）
 
 | 序号与拟定文件 | 主题 | 读完能做什么 |
 | --- | --- | --- |
-| 18 · `18-lookahead-and-kv-layout.md` | 模型如何提前给出要读的 KV 页 | 解读 [MFlashKV 论文](MFlashKV/docs/MFlashKV-MiniMax.pdf) 中的两层前瞻、索引压缩和页对齐 KV 布局，画出选择、SSD 读取和注意力计算的时间线。 |
+| 18 · [18-lookahead-and-kv-layout.md](docs/18-lookahead-and-kv-layout.md) | 模型如何提前给出要读的 KV 页 | 解读 [MFlashKV 论文](MFlashKV/docs/MFlashKV-MiniMax.pdf) 中的两层前瞻、索引压缩和页对齐 KV 布局，画出选择、SSD 读取和注意力计算的时间线。 |
 | 19 · `19-hbm-cache-planner.md` | HBM 缓存池与 SSD 缺页预算 | 按 [论文](MFlashKV/docs/MFlashKV-MiniMax.pdf) 的共享精确 LRU 与 prefill 预热设计，手算一组请求的命中、淘汰和每个预取窗口的缺页量。 |
 | 20 · `20-benchmarking.md` | 从 IOPS 到 Token 延迟的性能分析 | 设计本地与远端、不同队列深度和批量的对照实验，区分 I/O 时延、吞吐、尾延迟和端到端 TPOT，并说明需要控制哪些变量。 |
 | 21 · `21-errors-and-lifecycle.md` | 从请求失败到 link 清理 | 用超时、NVMe 状态错误和传输错误三个案例，跟踪每请求状态、link fault、后续轮次和资源释放。对照 [API 文档](MFlashKV/API_IOLINK.md) 与 [target 配置](MFlashKV/target/README.md)。 |

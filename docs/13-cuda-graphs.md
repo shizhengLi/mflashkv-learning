@@ -1,6 +1,6 @@
 # 13 · 用 CUDA Graph 回放动态批次
 
-[上一篇·设备间内存顺序](12-device-memory-ordering.md) · [返回目录](../README.md#博客目录)
+[上一篇·设备间内存顺序](12-device-memory-ordering.md) · [返回目录](../README.md#博客目录) · [下一篇·RoCE 基础](14-rdma-primer.md)
 
 应用每次解码要读的历史页都可能不同。MFlashKV 仍然可以让同一张 CUDA Graph 重复执行 submit 和 finish。它捕获的是 kernel 及其依赖，其中一个参数指向设备端的批描述符。每次回放开始前，应用可以用这块设备内存提供新的请求。
 
