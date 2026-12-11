@@ -15,16 +15,16 @@
 | 01 · [01-kv-cache.md](docs/01-kv-cache.md) | 从一次 Token 生成理解 KV Cache | KV Cache 保存了什么，为什么逐 Token 解码需要旧 KV，怎样用层数、KV 头数、头维度和数据类型估算缓存大小。 |
 | 02 · [02-sparse-attention.md](docs/02-sparse-attention.md) | 稀疏注意力为什么仍然需要存储旧 KV | 一步解码只访问部分历史时，访问集合如何随步变化，为什么读取量和保留量可以相差很大。 |
 | 03 · [03-memory-and-storage.md](docs/03-memory-and-storage.md) | HBM、DRAM、SSD、PCIe 和 DMA | 画出缓冲区所在的位置，指出数据由谁搬运，分清容量、带宽和时延。 |
-| 04 · `04-nvme-queues.md` | NVMe 入门，手算一个 4 KiB 请求 | 从 namespace 和 LBA 进入 SQ、doorbell 和 CQ，用小队列演算环回、CID 和 Phase Tag。 |
-| 05 · `05-async-io.md` | 异步 I/O、批处理和在途请求 | 用具体数字区分 IOPS、带宽、队列深度和在途量，画出计算与 I/O 重叠的时间线。 |
+| 04 · [04-nvme-queues.md](docs/04-nvme-queues.md) | NVMe 入门，手算一个 4 KiB 请求 | 从 namespace 和 LBA 进入 SQ、doorbell 和 CQ，用小队列演算环回、CID 和 Phase Tag。 |
+| 05 · [05-async-io.md](docs/05-async-io.md) | 异步 I/O、批处理和在途请求 | 用具体数字区分 IOPS、带宽、队列深度和在途量，画出计算与 I/O 重叠的时间线。 |
 
 ### 第二部分 · 追完一次本地 SSD 读写（5 篇）
 
 | 序号与拟定文件 | 主题 | 源码走读与目标 |
 | --- | --- | --- |
-| 06 · `06-first-local-read.md` | 从 CUDA 示例读完一个本地 4 KiB 块 | 从 [CUDA 读示例](MFlashKV/examples/cuda/read.cc) 和 [示例公共代码](MFlashKV/examples/cuda/common.hpp) 进入，画出应用、GPU、Linux target 和 SSD 的时序。 |
-| 07 · `07-iolink-and-iobatch.md` | IoLink、IoBatch 和每请求结果 | 对照 [公开描述符](MFlashKV/include/mflashkv/batch.hpp) 和 [API 文档](MFlashKV/API_IOLINK.md)，说明 link、请求计数、缓冲区和结果的所有权与寿命。 |
-| 08 · `08-linux-target.md` | Linux target 如何交付 NVMe 队列 | 读 [target 模块](MFlashKV/target/mflashkv_target.c) 和 [本地传输](MFlashKV/target/transport_local.h)，追踪控制器、I/O 队列、暂存槽和 doorbell 如何准备与映射。 |
+| 06 · [06-first-local-read.md](docs/06-first-local-read.md) | 从 CUDA 示例读完一个本地 4 KiB 块 | 从 [CUDA 读示例](MFlashKV/examples/cuda/read.cc) 和 [示例公共代码](MFlashKV/examples/cuda/common.hpp) 进入，画出应用、GPU、Linux target 和 SSD 的时序。 |
+| 07 · [07-iolink-and-iobatch.md](docs/07-iolink-and-iobatch.md) | IoLink、IoBatch 和每请求结果 | 对照 [公开描述符](MFlashKV/include/mflashkv/batch.hpp) 和 [API 文档](MFlashKV/API_IOLINK.md)，说明 link、请求计数、缓冲区和结果的所有权与寿命。 |
+| 08 · [08-linux-target.md](docs/08-linux-target.md) | Linux target 如何交付 NVMe 队列 | 读 [target 模块](MFlashKV/target/mflashkv_target.c) 和 [本地传输](MFlashKV/target/transport_local.h)，追踪控制器、I/O 队列、暂存槽和 doorbell 如何准备与映射。 |
 | 09 · `09-local-read-write.md` | GPU 如何提交本地 NVMe 读写 | 读 [本地 link 初始化](MFlashKV/src/cuda/local_host.cc) 和 [本地设备端实现](MFlashKV/src/cuda/local.cuh)，分别标出读和写的 4 KiB 数据、SQE、CQE 与 doorbell 的流向。 |
 | 10 · `10-submit-finish.md` | 为什么有 submit 和 finish 两个阶段 | 读 [批处理 kernel](MFlashKV/src/cuda/batch_kernels.cu)，用超过单轮容量的请求演算首轮提交、后续轮次、结果对应关系和计算重叠。 |
 
