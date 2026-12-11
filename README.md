@@ -12,9 +12,9 @@
 
 | 序号与拟定文件 | 主题 | 读完能解释什么 |
 | --- | --- | --- |
-| 01 · `01-kv-cache.md` | 从一次 Token 生成理解 KV Cache | KV Cache 保存了什么，为什么逐 Token 解码需要旧 KV，怎样用层数、KV 头数、头维度和数据类型估算缓存大小。 |
-| 02 · `02-sparse-attention.md` | 稀疏注意力为什么仍然需要存储旧 KV | 一步解码只访问部分历史时，访问集合如何随步变化，为什么读取量和保留量可以相差很大。 |
-| 03 · `03-memory-and-storage.md` | HBM、DRAM、SSD、PCIe 和 DMA | 画出缓冲区所在的位置，指出数据由谁搬运，分清容量、带宽和时延。 |
+| 01 · [01-kv-cache.md](docs/01-kv-cache.md) | 从一次 Token 生成理解 KV Cache | KV Cache 保存了什么，为什么逐 Token 解码需要旧 KV，怎样用层数、KV 头数、头维度和数据类型估算缓存大小。 |
+| 02 · [02-sparse-attention.md](docs/02-sparse-attention.md) | 稀疏注意力为什么仍然需要存储旧 KV | 一步解码只访问部分历史时，访问集合如何随步变化，为什么读取量和保留量可以相差很大。 |
+| 03 · [03-memory-and-storage.md](docs/03-memory-and-storage.md) | HBM、DRAM、SSD、PCIe 和 DMA | 画出缓冲区所在的位置，指出数据由谁搬运，分清容量、带宽和时延。 |
 | 04 · `04-nvme-queues.md` | NVMe 入门，手算一个 4 KiB 请求 | 从 namespace 和 LBA 进入 SQ、doorbell 和 CQ，用小队列演算环回、CID 和 Phase Tag。 |
 | 05 · `05-async-io.md` | 异步 I/O、批处理和在途请求 | 用具体数字区分 IOPS、带宽、队列深度和在途量，画出计算与 I/O 重叠的时间线。 |
 
