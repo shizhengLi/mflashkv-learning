@@ -6,11 +6,11 @@
 
 ## 博客目录
 
-计划写 **22 篇独立的中文 Markdown 博客**，按下表顺序放在学习仓库根目录下的 `docs/`。每篇围绕一个可验证的问题，配一段时序、手算例子或源码走读，最后留一道自测题。前 10 篇可以只读源码和示例，无需搭建实验环境。
+系列共 **22 篇独立的中文 Markdown 博客**，正文都在学习仓库根目录下的 `docs/`。每篇围绕一个可验证的问题，配一段时序、手算例子或源码走读，最后留一道自测题。前 10 篇可以只读源码和示例，无需搭建实验环境。
 
 ### 第一部分 · 从零建立系统模型（5 篇）
 
-| 序号与拟定文件 | 主题 | 读完能解释什么 |
+| 序号与文章 | 主题 | 读完能解释什么 |
 | --- | --- | --- |
 | 01 · [01-kv-cache.md](docs/01-kv-cache.md) | 从一次 Token 生成理解 KV Cache | KV Cache 保存了什么，为什么逐 Token 解码需要旧 KV，怎样用层数、KV 头数、头维度和数据类型估算缓存大小。 |
 | 02 · [02-sparse-attention.md](docs/02-sparse-attention.md) | 稀疏注意力为什么仍然需要存储旧 KV | 一步解码只访问部分历史时，访问集合如何随步变化，为什么读取量和保留量可以相差很大。 |
@@ -20,7 +20,7 @@
 
 ### 第二部分 · 追完一次本地 SSD 读写（5 篇）
 
-| 序号与拟定文件 | 主题 | 源码走读与目标 |
+| 序号与文章 | 主题 | 源码走读与目标 |
 | --- | --- | --- |
 | 06 · [06-first-local-read.md](docs/06-first-local-read.md) | 从 CUDA 示例读完一个本地 4 KiB 块 | 从 [CUDA 读示例](MFlashKV/examples/cuda/read.cc) 和 [示例公共代码](MFlashKV/examples/cuda/common.hpp) 进入，画出应用、GPU、Linux target 和 SSD 的时序。 |
 | 07 · [07-iolink-and-iobatch.md](docs/07-iolink-and-iobatch.md) | IoLink、IoBatch 和每请求结果 | 对照 [公开描述符](MFlashKV/include/mflashkv/batch.hpp) 和 [API 文档](MFlashKV/API_IOLINK.md)，说明 link、请求计数、缓冲区和结果的所有权与寿命。 |
@@ -30,7 +30,7 @@
 
 ### 第三部分 · CUDA 并发、远端传输和异构后端（7 篇）
 
-| 序号与拟定文件 | 主题 | 源码走读与目标 |
+| 序号与文章 | 主题 | 源码走读与目标 |
 | --- | --- | --- |
 | 11 · [11-cuda-warps-and-queues.md](docs/11-cuda-warps-and-queues.md) | warp 如何协作驱动一个 link | 对照 [CUDA 队列实现](MFlashKV/src/cuda/queue.cuh) 和 [批处理 kernel](MFlashKV/src/cuda/batch_kernels.cu)，跟踪 lane 分工、队列状态和 doorbell 更新。 |
 | 12 · [12-device-memory-ordering.md](docs/12-device-memory-ordering.md) | GPU、SSD 和 NIC 之间的内存顺序 | 从 [本地 doorbell](MFlashKV/src/cuda/local.cuh) 出发，区分 warp 同步、stream 依赖和系统级内存顺序，分析设备何时能看见命令和数据。 |
@@ -42,13 +42,13 @@
 
 ### 第四部分 · 回到论文、性能和系统设计（5 篇）
 
-| 序号与拟定文件 | 主题 | 读完能做什么 |
+| 序号与文章 | 主题 | 读完能做什么 |
 | --- | --- | --- |
 | 18 · [18-lookahead-and-kv-layout.md](docs/18-lookahead-and-kv-layout.md) | 模型如何提前给出要读的 KV 页 | 解读 [MFlashKV 论文](MFlashKV/docs/MFlashKV-MiniMax.pdf) 中的两层前瞻、索引压缩和页对齐 KV 布局，画出选择、SSD 读取和注意力计算的时间线。 |
-| 19 · `19-hbm-cache-planner.md` | HBM 缓存池与 SSD 缺页预算 | 按 [论文](MFlashKV/docs/MFlashKV-MiniMax.pdf) 的共享精确 LRU 与 prefill 预热设计，手算一组请求的命中、淘汰和每个预取窗口的缺页量。 |
-| 20 · `20-benchmarking.md` | 从 IOPS 到 Token 延迟的性能分析 | 设计本地与远端、不同队列深度和批量的对照实验，区分 I/O 时延、吞吐、尾延迟和端到端 TPOT，并说明需要控制哪些变量。 |
-| 21 · `21-errors-and-lifecycle.md` | 从请求失败到 link 清理 | 用超时、NVMe 状态错误和传输错误三个案例，跟踪每请求状态、link fault、后续轮次和资源释放。对照 [API 文档](MFlashKV/API_IOLINK.md) 与 [target 配置](MFlashKV/target/README.md)。 |
-| 22 · `22-end-to-end-serving-design.md` | 为长上下文推理设计一套 KV offload | 从显存预算、命中率和前瞻窗口推导 SSD 并发需求，选择本地或远端路径，并给出验证吞吐和 P99 延迟的方案。 |
+| 19 · [19-hbm-cache-planner.md](docs/19-hbm-cache-planner.md) | HBM 缓存池与 SSD 缺页预算 | 按 [论文](MFlashKV/docs/MFlashKV-MiniMax.pdf) 的共享精确 LRU 与 prefill 预热设计，手算一组请求的命中、淘汰和每个预取窗口的缺页量。 |
+| 20 · [20-benchmarking.md](docs/20-benchmarking.md) | 从 IOPS 到 Token 延迟的性能分析 | 设计本地与远端、不同队列深度和批量的对照实验，区分 I/O 时延、吞吐、尾延迟和端到端 TPOT，并说明需要控制哪些变量。 |
+| 21 · [21-errors-and-lifecycle.md](docs/21-errors-and-lifecycle.md) | 从请求失败到 link 清理 | 用超时、NVMe 状态错误和传输错误三个案例，跟踪每请求状态、link fault、后续轮次和资源释放。对照 [API 文档](MFlashKV/API_IOLINK.md) 与 [target 配置](MFlashKV/target/README.md)。 |
+| 22 · [22-end-to-end-serving-design.md](docs/22-end-to-end-serving-design.md) | 为长上下文推理设计一套 KV offload | 从显存预算、命中率和前瞻窗口推导 SSD 并发需求，选择本地或远端路径，并给出验证吞吐和 P99 延迟的方案。 |
 
 第一次阅读按 01–10 篇走通主线。准备 CUDA 面试时重点读 11–16、20–21 篇。准备 Infra 面试时重点读 08、14–15、17–22 篇。
 

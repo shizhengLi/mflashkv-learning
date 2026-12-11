@@ -1,6 +1,6 @@
 # 18 · 模型如何提前给出要读的 KV 页
 
-[上一篇·Ascend UDMA](17-ascend-udma.md) · [返回目录](../README.md#博客目录)
+[上一篇·Ascend UDMA](17-ascend-udma.md) · [返回目录](../README.md#博客目录) · [下一篇·HBM 缓存规划](19-hbm-cache-planner.md)
 
 I/O 引擎可以让 SSD 读和 GPU 计算重叠，前提是应用已经知道要读哪几页。如果直到目标层开始注意力时才选出历史块，缺页仍会让该层等待读盘。MFlashKV 论文从模型结构、索引压缩和存储布局三处给出解法。本篇读论文第 4–5 节以及图 6–9，再回到仓库的块 I/O 接口。
 
