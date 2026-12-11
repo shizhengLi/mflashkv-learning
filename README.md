@@ -25,16 +25,16 @@
 | 06 · [06-first-local-read.md](docs/06-first-local-read.md) | 从 CUDA 示例读完一个本地 4 KiB 块 | 从 [CUDA 读示例](MFlashKV/examples/cuda/read.cc) 和 [示例公共代码](MFlashKV/examples/cuda/common.hpp) 进入，画出应用、GPU、Linux target 和 SSD 的时序。 |
 | 07 · [07-iolink-and-iobatch.md](docs/07-iolink-and-iobatch.md) | IoLink、IoBatch 和每请求结果 | 对照 [公开描述符](MFlashKV/include/mflashkv/batch.hpp) 和 [API 文档](MFlashKV/API_IOLINK.md)，说明 link、请求计数、缓冲区和结果的所有权与寿命。 |
 | 08 · [08-linux-target.md](docs/08-linux-target.md) | Linux target 如何交付 NVMe 队列 | 读 [target 模块](MFlashKV/target/mflashkv_target.c) 和 [本地传输](MFlashKV/target/transport_local.h)，追踪控制器、I/O 队列、暂存槽和 doorbell 如何准备与映射。 |
-| 09 · `09-local-read-write.md` | GPU 如何提交本地 NVMe 读写 | 读 [本地 link 初始化](MFlashKV/src/cuda/local_host.cc) 和 [本地设备端实现](MFlashKV/src/cuda/local.cuh)，分别标出读和写的 4 KiB 数据、SQE、CQE 与 doorbell 的流向。 |
-| 10 · `10-submit-finish.md` | 为什么有 submit 和 finish 两个阶段 | 读 [批处理 kernel](MFlashKV/src/cuda/batch_kernels.cu)，用超过单轮容量的请求演算首轮提交、后续轮次、结果对应关系和计算重叠。 |
+| 09 · [09-local-read-write.md](docs/09-local-read-write.md) | GPU 如何提交本地 NVMe 读写 | 读 [本地 link 初始化](MFlashKV/src/cuda/local_host.cc) 和 [本地设备端实现](MFlashKV/src/cuda/local.cuh)，分别标出读和写的 4 KiB 数据、SQE、CQE 与 doorbell 的流向。 |
+| 10 · [10-submit-finish.md](docs/10-submit-finish.md) | 为什么有 submit 和 finish 两个阶段 | 读 [批处理 kernel](MFlashKV/src/cuda/batch_kernels.cu)，用超过单轮容量的请求演算首轮提交、后续轮次、结果对应关系和计算重叠。 |
 
 ### 第三部分 · CUDA 并发、远端传输和异构后端（7 篇）
 
 | 序号与拟定文件 | 主题 | 源码走读与目标 |
 | --- | --- | --- |
-| 11 · `11-cuda-warps-and-queues.md` | warp 如何协作驱动一个 link | 对照 [CUDA 队列实现](MFlashKV/src/cuda/queue.cuh) 和 [批处理 kernel](MFlashKV/src/cuda/batch_kernels.cu)，跟踪 lane 分工、队列状态和 doorbell 更新。 |
-| 12 · `12-device-memory-ordering.md` | GPU、SSD 和 NIC 之间的内存顺序 | 从 [本地 doorbell](MFlashKV/src/cuda/local.cuh) 出发，区分 warp 同步、stream 依赖和系统级内存顺序，分析设备何时能看见命令和数据。 |
-| 13 · `13-cuda-graphs.md` | 用 CUDA Graph 回放动态批次 | 结合 [CUDA 读示例](MFlashKV/examples/cuda/read.cc) 和 [API 文档](MFlashKV/API_IOLINK.md)，解释固定的图如何读取变化的设备端请求，以及输入和 link 何时可复用。 |
+| 11 · [11-cuda-warps-and-queues.md](docs/11-cuda-warps-and-queues.md) | warp 如何协作驱动一个 link | 对照 [CUDA 队列实现](MFlashKV/src/cuda/queue.cuh) 和 [批处理 kernel](MFlashKV/src/cuda/batch_kernels.cu)，跟踪 lane 分工、队列状态和 doorbell 更新。 |
+| 12 · [12-device-memory-ordering.md](docs/12-device-memory-ordering.md) | GPU、SSD 和 NIC 之间的内存顺序 | 从 [本地 doorbell](MFlashKV/src/cuda/local.cuh) 出发，区分 warp 同步、stream 依赖和系统级内存顺序，分析设备何时能看见命令和数据。 |
+| 13 · [13-cuda-graphs.md](docs/13-cuda-graphs.md) | 用 CUDA Graph 回放动态批次 | 结合 [CUDA 读示例](MFlashKV/examples/cuda/read.cc) 和 [API 文档](MFlashKV/API_IOLINK.md)，解释固定的图如何读取变化的设备端请求，以及输入和 link 何时可复用。 |
 | 14 · `14-rdma-primer.md` | 从本地 PCIe 走向 RoCEv2 | 用一次远端读讲清 NIC、QP、MR、lkey、rkey 和 GPUDirect RDMA，并区分 NIC CQ 与 NVMe CQ。对照 [传输设计](MFlashKV/DESIGN.md) 和 [连接实现](MFlashKV/src/cuda/host.cc)。 |
 | 15 · `15-roce-io-path.md` | GPU 如何完成一次远端 SSD 读取 | 从 [CUDA RDMA 设备端代码](MFlashKV/src/cuda/rdma.cuh) 追到 [verbs target](MFlashKV/target/transport_verbs.h)，画出远端 SQ、doorbell、NVMe 完成和暂存数据回传的顺序。 |
 | 16 · `16-read-policies-and-tma.md` | Fused、Pipelined 和本地 TMA 拷贝 | 对照 [本地实现](MFlashKV/src/cuda/local.cuh) 与 [RoCE 实现](MFlashKV/src/cuda/rdma.cuh)，推演两种策略的轮询、数据搬运和读取结果的安全消费时点。 |

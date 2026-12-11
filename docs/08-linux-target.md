@@ -1,6 +1,6 @@
 # 08 · Linux target 如何交付 NVMe 队列
 
-[上一篇·IoLink 与 IoBatch](07-iolink-and-iobatch.md) · [返回目录](../README.md#博客目录)
+[上一篇·IoLink 与 IoBatch](07-iolink-and-iobatch.md) · [返回目录](../README.md#博客目录) · [下一篇·本地 NVMe 读写](09-local-read-write.md)
 
 第 06 篇的 GPU kernel 可以写 SQ、敲 doorbell 和读 CQ。这些地址最初来自哪里？本篇跟踪 Linux target 从识别 PCIe 设备到交出本地 link 的全过程，着重读默认的 DRAM 暂存路径。
 
